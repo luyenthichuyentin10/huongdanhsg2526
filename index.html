@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ôn tập HSG & TS10 Chuyên Tin</title>
+    <script>window.MathJax = { tex: { inlineMath: [['$', '$']] } };</script>
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/atom-one-dark.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/cpp.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        /* Tinh chỉnh để Code hiển thị đẹp hơn với Highlight.js */
+        pre code.hljs {
+            padding: 1.5em;
+            border-radius: 8px;
+            font-family: 'Consolas', 'Courier New', monospace;
+            font-size: 15px;
+            line-height: 1.6;
+        }
+    </style>
+</head>
+<body>
+
+    <header id="main-header">
+        <button class="toggle-btn" onclick="toggleSidebar()">☰ <span>MENU</span></button>
+        <h1 class="header-title">HƯỚNG DẪN VÀ MÔ PHỎNG ĐỀ THI HỌC SINH GIỎI TIN HỌC THCS</h1>
+    </header>
+
+    <div class="wrapper">
+        <nav id="sidebar">
+            <div class="menu-category" onclick="toggleSubmenu('sub1')">1. TP Hồ Chí Minh <span>▾</span></div>
+            <div id="sub1" class="submenu">
+                <div class="menu-item" onclick="toggleSubmenu('hcm0910')">Năm học 2009 - 2010 <span style="float: right;">▾</span></div>
+                <div id="hcm0910" class="submenu hidden" style="background: #1e293b;">
+                    <a href="#" class="menu-item" onclick="loadLesson('hcm0910_nhiphan')">Bài 1: Nhị phân</a>
+                    <a href="#" class="menu-item" onclick="loadLesson('hcm0910_tong')">Bài 2: Tổng</a>
+                    <a href="#" class="menu-item" onclick="loadLesson('hcm0910_lamvuon')">Bài 3: Làm vườn</a>
+                </div>
+                <div class="menu-item" onclick="toggleSubmenu('hcm1011')">Năm học 2010 - 2011 <span style="float: right;">▾</span></div>
+                <div id="hcm1011" class="submenu hidden" style="background: #1e293b;">
+                    <a href="#" class="menu-item" onclick="loadLesson('hcm1011_sodu')">Bài 1: Số dư</a>
+                    <a href="#" class="menu-item" onclick="loadLesson('hcm1011_hammobius')">Bài 2: Hàm Mobius</a>
+                    <a href="#" class="menu-item" onclick="loadLesson('hcm1011_biendoi')">Bài 3: Biến đổi</a>
+                </div>
+                <div class="menu-item" onclick="toggleSubmenu('hcm1112')">Năm học 2011 - 2012 <span style="float: right;">▾</span></div>
+                <div id="hcm1112" class="submenu hidden" style="background: #1e293b;">
+                    <a href="#" class="menu-item" onclick="loadLesson('hcm1112_chuoi')">Bài 1: Chuỗi</a>
+                    <a href="#" class="menu-item" onclick="loadLesson('hcm1112_laptop')">Bài 2: Laptop</a>
+                    <a href="#" class="menu-item" onclick="loadLesson('hcm1112_socola')">Bài 3: Socola</a>
+                </div>
+                <div class="menu-item" onclick="toggleSubmenu('hcm11213')">Năm học 2012 - 2013 <span style="float: right;">▾</span></div>
+                <div id="hcm11213" class="submenu hidden" style="background: #1e293b;">
+                    <a href="#" class="menu-item" onclick="loadLesson('hcm1213_vavg')">Bài 1: Vận tốc trung bình</a>
+                    <a href="#" class="menu-item" onclick="loadLesson('hcm1213_nextk')">Bài 2: Số kế tiếp K</a>
+                    <a href="#" class="menu-item" onclick="loadLesson('hcm1213_maxtab')">Bài 3: Bảng vuông con max</a>
+                </div>
+                <div class="menu-item" onclick="toggleSubmenu('hcm1314')">Năm học 2013 - 2014 <span style="float: right;">▾</span></div>
+                <div id="hcm1314" class="submenu hidden" style="background: #1e293b;">
+                    <a href="#" class="menu-item" onclick="loadLesson('hcm1314_one')">Bài 1: Tổng 1 nhị phân</a>
+                    <a href="#" class="menu-item" onclick="loadLesson('hcm1314_dif')">Bài 2: Số khác nhau</a>
+                    <a href="#" class="menu-item" onclick="loadLesson('hcm1314_square')">Bài 3: Lưới vuông</a>
+                </div>
+                <div class="menu-item" onclick="toggleSubmenu('hcm1415')">Năm học 2014 - 2015 <span style="float: right;">▾</span></div>
+                <div id="hcm1415" class="submenu hidden" style="background: #1e293b;">
+                    <a href="#" class="menu-item" onclick="loadLesson('hcm1415_digit')">Bài 1: Đổi số</a>
+                    <a href="#" class="menu-item" onclick="loadLesson('hcm1415_nsquare')">Bài 2: Lập bảng</a>
+                    <a href="#" class="menu-item" onclick="loadLesson('hcm1415_xrect')">Bài 3: Diện tích phủ</a>
+                </div>
+                <div class="menu-item" onclick="toggleSubmenu('hcm1516')">Năm học 2015 - 2016 <span style="float: right;">▾</span></div>
+                <div id="hcm1516" class="submenu hidden" style="background: #1e293b;">
+                    <a href="#" class="menu-item" onclick="loadLesson('hcm1516_analyse')">Bài 1: Phân tích số</a>
+                    <a href="#" class="menu-item" onclick="loadLesson('hcm1516_marathon')">Bài 2: Việt dã</a>
+                    <a href="#" class="menu-item" onclick="loadLesson('hcm1516_straight')">Bài 3: Đường thẳng</a>
+                </div>
+                <div class="menu-item" onclick="toggleSubmenu('hcm1617')">Năm học 2016 - 2017 <span style="float: right;">▾</span></div>
+                <div id="hcm1617" class="submenu hidden" style="background: #1e293b;">
+                    <a href="#" class="menu-item" onclick="loadLesson('hcm1617_2multi')">Bài 1: Nhân kiểu mới</a>
+                    <a href="#" class="menu-item" onclick="loadLesson('hcm1617_btick')">Bài 2: Mua vé</a>
+                    <a href="#" class="menu-item" onclick="loadLesson('hcm1617_top')">Bài 3: Đỉnh đồi</a>
+                </div>
+                <div class="menu-item" onclick="toggleSubmenu('hcm1718')">Năm học 2017 - 2018 <span style="float: right;">▾</span></div>
+                <div id="hcm1718" class="submenu hidden" style="background: #1e293b;">
+                    <a href="#" class="menu-item" onclick="loadLesson('hcm1718_cfibo')">Bài 1: Số lượng số Fibonacci</a>
+                    <a href="#" class="menu-item" onclick="loadLesson('hcm1718_farm')">Bài 2: Tưới ruộng</a>
+                    <a href="#" class="menu-item" onclick="loadLesson('hcm1718_zdist')">Bài 3: Vay và trả</a>
+                </div>
+                <div class="menu-item" onclick="toggleSubmenu('hcm1819')">Năm học 2018 - 2019 <span style="float: right;">▾</span></div>
+                <div id="hcm1819" class="submenu hidden" style="background: #1e293b;">
+                    <a href="#" class="menu-item" onclick="loadLesson('hcm1819_kitu')">Bài 1: Kí tự</a>
+                    <a href="#" class="menu-item" onclick="loadLesson('hcm1819_mtbit')">Bài 2: Ma trận bit</a>
+                    <a href="#" class="menu-item" onclick="loadLesson('hcm1819_place')">Bài 3: Xếp chổ</a>
+                </div>
+                <div class="menu-item" onclick="toggleSubmenu('hcm1920')">Năm học 2019 - 2020 <span style="float: right;">▾</span></div>
+                <div id="hcm1920" class="submenu hidden" style="background: #1e293b;">
+                    <a href="#" class="menu-item" onclick="loadLesson('hcm1920_caudo')">Bài 1: Câu đó</a>
+                    <a href="#" class="menu-item" onclick="loadLesson('hcm1920_tachso')">Bài 2: Tách số</a>
+                    <a href="#" class="menu-item" onclick="loadLesson('hcm1920_cut')">Bài 3: Cắt dây</a>
+                </div>
+                <div class="menu-item" onclick="toggleSubmenu('hcm2021')">Năm học 2020 - 2021 <span style="float: right;">▾</span></div>
+                <div id="hcm2021" class="submenu hidden" style="background: #1e293b;">
+                    <a href="#" class="menu-item" onclick="loadLesson('hcm2021_chevuon')">Bài 1: Che mát cho vườn</a>
+                    <a href="#" class="menu-item" onclick="loadLesson('hcm2021_demtutl')">Bài 2: Đếm từ trùng lắp</a>
+                    <a href="#" class="menu-item" onclick="loadLesson('hcm2021_count')">Bài 3: Đếm số</a>
+                </div>
+                <div class="menu-item" onclick="toggleSubmenu('hcm2122')">Năm học 2021 - 2022 <span style="float: right;">▾</span></div>
+                <div id="hcm2122" class="submenu hidden" style="background: #1e293b;">
+                    <a href="#" class="menu-item" onclick="loadLesson('hcm2122_sodoclap')">Bài 1: Số độc lập</a>
+                    <a href="#" class="menu-item" onclick="loadLesson('hcm2122_viecnha')">Bài 2: Làm việc nhà</a>
+                    <a href="#" class="menu-item" onclick="loadLesson('hcm2122_chonqua')">Bài 3: Chọn quà</a>
+                </div>
+                <div class="menu-item" onclick="toggleSubmenu('hcm2223')">Năm học 2022 - 2023 <span style="float: right;">▾</span></div>
+                <div id="hcm2223" class="submenu hidden" style="background: #1e293b;">
+                    <a href="#" class="menu-item" onclick="loadLesson('hcm2223_tbc')">Bài 1: Trung bình cộng</a>
+                    <a href="#" class="menu-item" onclick="loadLesson('hcm2223_matthu')">Bài 2: Mật thư</a>
+                    <a href="#" class="menu-item" onclick="loadLesson('hcm2223_xoso')">Bài 3: Xổ số</a>
+                </div>
+                <div class="menu-item" onclick="toggleSubmenu('hcm2324')">Năm học 2023 - 2024 <span style="float: right;">▾</span></div>
+                <div id="hcm2324" class="submenu hidden" style="background: #1e293b;">
+                    <a href="#" class="menu-item" onclick="loadLesson('hcm2324_robot')">Bài 1: Robot</a>
+                    <a href="#" class="menu-item" onclick="loadLesson('hcm2324_daycon')">Bài 2: Dãy con</a>
+                    <a href="#" class="menu-item" onclick="loadLesson('hcm2324_sdigit')">Bài 3: SDigit</a>
+                </div>
+                <div class="menu-item" onclick="toggleSubmenu('hcm2425')">Năm học 2024 - 2025 <span style="float: right;">▾</span></div>
+                <div id="hcm2425" class="submenu hidden" style="background: #1e293b;">
+                    <a href="#" class="menu-item" onclick="loadLesson('hcm2425_sapxep')">Bài 1: Sắp xếp</a>
+                    <a href="#" class="menu-item" onclick="loadLesson('hcm2425_khuvuc')">Bài 2: Khu vực</a>
+                    <a href="#" class="menu-item" onclick="loadLesson('hcm2425_giaidau')">Bài 3: Giải đấu</a>
+                </div>
+                <div class="menu-item" onclick="toggleSubmenu('hcm2526')">Năm học 2025 - 2026 <span style="float: right;">▾</span></div>
+                <div id="hcm2526" class="submenu hidden" style="background: #1e293b;">
+                    <a href="#" class="menu-item" onclick="loadLesson('hcm2526_tramcb')">Bài 1: Trạm cảm biến</a>
+                    <a href="#" class="menu-item" onclick="loadLesson('hcm2526_denled')">Bài 2: Hệ thống đèn LED</a>
+                    <a href="#" class="menu-item" onclick="loadLesson('hcm2526_lndash')">Bài 3: Trò chơi LineDash</a>
+                </div>
+            </div>
+
+        </nav>
+
+        <main id="main-content">
+            <div id="render-content">
+                <div class="step-card border-blue">
+                    <h2 style="text-align: center;">Chào mừng bạn đến với hệ thống hướng dẫn mô phỏng giải đề thi học sinh giỏi tin học THCS</h2>
+                    <p style="text-align: center;">Vui lòng chọn một chuyên đề ở Menu bên trái để bắt đầu.</p>
+                </div>
+            </div>
+            <footer class="teacher-footer">
+                <div class="footer-title">Thầy Hoàng Đăng Quang - Luyện thi Chuyên Tin 10</div>
+                <div class="footer-info">
+                    <span class="footer-item">📞 0903781593</span>
+                    <a href="http://luyenthichuyentin10.edu.vn" target="_blank" class="footer-item">🌐 luyenthichuyentin10.edu.vn</a>
+                </div>
+            </footer>
+        </main>
+    </div>
+
+    <script>
+        function toggleSidebar() {
+            document.getElementById('sidebar').classList.toggle('collapsed');
+            document.getElementById('main-content').classList.toggle('expanded');
+        }
+
+        function toggleSubmenu(id) {
+            document.getElementById(id).classList.toggle('hidden');
+        }
+
+        async function loadLesson(lessonId) {
+            // 1. Đánh dấu menu active
+            document.querySelectorAll('.menu-item').forEach(el => el.classList.remove('active'));
+            if(event && event.currentTarget) event.currentTarget.classList.add('active');
+
+            const renderArea = document.getElementById('render-content');
+            renderArea.innerHTML = "<p>Đang tải nội dung...</p>";
+
+            try {
+                // Tải file markdown (Thêm cache breaker để tránh lỗi không đổi nội dung)
+                const response = await fetch(`lessons/${lessonId}.md?v=${new Date().getTime()}`);
+                if (!response.ok) throw new Error("Không tìm thấy file bài học .md");
+                
+                const markdown = await response.text();
+
+                // 2. Render Markdown trước
+                if (typeof marked !== 'undefined') {
+                    renderArea.innerHTML = marked.parse(markdown);
+                    
+                    // Highlight code
+                    renderArea.querySelectorAll('pre code').forEach((el) => {
+                        hljs.highlightElement(el);
+                    });
+
+                    // MathJax
+                    if (window.MathJax) MathJax.typesetPromise();
+                }
+
+                // 3. Tạo vùng chứa mô phỏng NGAY LẬP TỨC sau nội dung Markdown
+                const simContainer = document.createElement('div');
+                simContainer.id = 'simulation-area';
+                renderArea.appendChild(simContainer);
+
+                // 4. Xử lý Script mô phỏng
+                const oldScript = document.getElementById('dynamic-sim-script');
+                if (oldScript) oldScript.remove();
+
+                const script = document.createElement('script');
+                script.id = 'dynamic-sim-script';
+                script.src = `simulations/${lessonId}.js?v=${new Date().getTime()}`;
+                
+                script.onload = () => {
+                    // Gọi trực tiếp tên hàm theo lessonId mà không cần biến đổi gì thêm
+                    const initFuncName = `init_${lessonId}_simulation`; 
+                    
+                    if (typeof window[initFuncName] === 'function') {
+                        window[initFuncName]();
+                    } else {
+                        console.error(`Không tìm thấy hàm khởi tạo: ${initFuncName}`);
+                    }
+                };
+
+                document.body.appendChild(script);
+                window.scrollTo(0, 0);
+
+            } catch (error) {
+                renderArea.innerHTML = `<div class="step-card border-red">
+                    <h2 style="color:red">Lỗi tải bài học</h2>
+                    <p>${error.message}</p>
+                </div>`;
+            }
+        }
+    </script>
+</body>
+</html>
